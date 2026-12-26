@@ -2,7 +2,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {
   getAuth, connectAuthEmulator, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail,
-  sendEmailVerification, verifyBeforeUpdateEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider,
+  verifyBeforeUpdateEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider,
 } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import {
   getFirestore, doc, collection, getDoc, setDoc, onSnapshot, serverTimestamp,
@@ -36,22 +36,25 @@ const say = (t) => { $('lg-msg').textContent = t; };
 const info = (t) => { $('lg-info').textContent = t; };
 
 function showLogin() {
-  $('lg-form').hidden = false; $('lg-verify').hidden = true;
+  $('lg-form').hidden = false; $('lg-tolak').hidden = true;
   info('Masuk untuk membuka data cabang.');
 }
-function showVerify(user) {
-  $('lg-form').hidden = true; $('lg-verify').hidden = false; $('lg-uid').textContent = user.uid;
-  $('lg-send').hidden = user.emailVerified; $('lg-check').textContent = user.emailVerified ? 'Coba lagi' : 'Saya sudah verifikasi';
-  info(user.emailVerified ? `${user.email} belum diberi akses. Minta admin menambahkan UID di bawah ke koleksi members.`
-    : `Verifikasi ${user.email} dulu untuk membuka data.`);
+function showDenied(user) {
+  $('lg-form').hidden = true; $('lg-tolak').hidden = false; $('lg-uid').textContent = user.uid;
+  info(`${user.email} belum diberi akses. Minta admin menambahkan UID di bawah ke koleksi members.`);
 }
 
-// Pemilik (email di firestore.rules, sudah terverifikasi) otomatis didaftarkan sebagai anggota.
+// Akun pemilik (email di firestore.rules) yang pertama masuk dicatat sebagai pemilik tetap.
+// Setelah itu akses mengikuti UID, jadi email boleh diganti.
 async function hasAccess(user) {
-  const ref = doc(fs, 'members', user.uid);
-  if ((await getDoc(ref)).exists()) return true;
-  if (!user.emailVerified) return false;
-  try { await setDoc(ref, { email: user.email, dibuat: serverTimestamp() }); return true; } catch (e) {
+  if ((await getDoc(doc(fs, 'members', user.uid))).exists()) return true;
+  const ref = doc(fs, 'sistem', 'pemilik');
+  try {
+    const snap = await getDoc(ref);
+    if (snap.exists()) return snap.data().uid === user.uid;
+    await setDoc(ref, { uid: user.uid, dibuat: serverTimestamp() });
+    return true;
+  } catch (e) {
     if (e.code === 'permission-denied') return false;
     throw e;
   }
@@ -61,9 +64,9 @@ let opened = false;
 async function enter(user) {
   if (opened) return;
   try {
-    if (!(await hasAccess(user))) { showVerify(user); return; }
+    if (!(await hasAccess(user))) { showDenied(user); return; }
   } catch (e) {
-    showVerify(user);
+    showDenied(user);
     say(e.code === 'permission-denied' ? 'Aturan Firestore belum dipasang. Jalankan deploy firestore:rules.' : text(e));
     return;
   }
@@ -90,17 +93,7 @@ $('lg-reset').addEventListener('click', async () => {
   if (!email) { say('Isi email dulu, lalu tekan lagi.'); return; }
   try { await sendPasswordResetEmail(auth, email); say('Jika email terdaftar, tautan ganti kata sandi sudah dikirim.'); } catch (e) { say(text(e)); }
 });
-$('lg-send').addEventListener('click', async () => {
-  try { await sendEmailVerification(auth.currentUser); say('Email verifikasi terkirim. Buka tautannya, lalu tekan “Saya sudah verifikasi”.'); } catch (e) { say(text(e)); }
-});
-$('lg-check').addEventListener('click', async () => {
-  say('');
-  try {
-    await auth.currentUser.reload(); await auth.currentUser.getIdToken(true);
-    if (!auth.currentUser.emailVerified) say('Email belum terverifikasi.');
-    await enter(auth.currentUser);
-  } catch (e) { say(text(e)); }
-});
+$('lg-check').addEventListener('click', () => { say(''); enter(auth.currentUser); });
 $('lg-out').addEventListener('click', async () => { await signOut(auth); say(''); });
 
 // Panel akun di tab Data
