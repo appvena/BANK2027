@@ -1,22 +1,28 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Anggota = UID yang terdaftar di koleksi members.
+    function masuk() { return request.auth != null; }
+    function pathPemilik() { return /databases/$(database)/documents/sistem/pemilik; }
+
+    // Akses: pemilik, atau UID yang ditambahkan admin ke koleksi members.
     function anggota() {
-      return request.auth != null
-        && exists(/databases/$(database)/documents/members/$(request.auth.uid));
-    }
-    // Pemilik awal. Hanya dipakai sekali untuk mendaftar; setelah itu email boleh diganti di aplikasi.
-    function pemilikAwal() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email == 'bank2027@gmail.com';
+      return masuk() && (
+        exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        || (exists(pathPemilik()) && get(pathPemilik()).data.uid == request.auth.uid)
+      );
     }
 
+    // Dibuat sekali saat akun pemilik pertama kali masuk. Tidak bisa diubah atau dihapus dari aplikasi.
+    match /sistem/pemilik {
+      allow get: if masuk() && (resource == null || resource.data.uid == request.auth.uid);
+      allow create: if masuk()
+        && request.auth.token.email == 'bank2027@gmail.com'
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'dibuat']);
+    }
+    // Anggota tambahan hanya bisa ditambahkan lewat Firebase Console.
     match /members/{uid} {
-      allow get: if request.auth != null && request.auth.uid == uid;
-      allow create: if pemilikAwal() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['email', 'dibuat']);
+      allow get: if masuk() && request.auth.uid == uid;
     }
     match /cabang/utama/{dokumen=**} {
       allow read, write: if anggota();

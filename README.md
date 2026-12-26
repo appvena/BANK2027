@@ -8,7 +8,7 @@ Buka proyek `bank2027-c3f43` di https://console.firebase.google.com
 
 1. **Authentication > Sign-in method**: aktifkan **Email/Password**.
 2. **Authentication > Users > Add user**: isi `bank2027@gmail.com` dan kata sandi sementara yang kuat.
-3. **Authentication > Settings > User actions**: matikan pendaftaran akun baru (*Enable create*).
+3. **Authentication > Settings > User actions**: matikan pendaftaran akun baru (*Enable create*). Ini penting karena login tidak memakai verifikasi email.
 4. **Firestore Database > Create database**: pilih *production mode*. Lokasi terdekat: `asia-southeast2` (Jakarta). Lokasi tidak bisa diubah lagi.
 
 ## 2. Deploy pertama dari komputer
@@ -27,10 +27,11 @@ Jangan lewati `firestore:rules`. Tanpa aturan ini data tidak bisa dibuka.
 
 ## 3. Masuk pertama kali
 
-1. Buka alamat aplikasi, lalu masuk dengan akun dari langkah 1.
-2. Tekan **Kirim email verifikasi**, buka tautan di Gmail, lalu tekan **Saya sudah verifikasi**.
-3. Di tab **Data**, pilih `Data awal KC Aceh.json` pada **Pulihkan dari cadangan JSON**.
-4. Di bagian **Akun** pada tab yang sama, ganti kata sandi sementara. Email juga bisa diganti di sini.
+1. Buka alamat aplikasi, lalu masuk dengan email dan kata sandi dari langkah 1. Tidak ada verifikasi email.
+2. Di tab **Data**, pilih `Data awal KC Aceh.json` pada **Pulihkan dari cadangan JSON**.
+3. Di bagian **Akun** pada tab yang sama, ganti kata sandi sementara. Email juga bisa diganti di sini; Firebase mengirim tautan konfirmasi ke email baru.
+
+Akun `bank2027@gmail.com` yang pertama masuk dicatat sebagai pemilik tetap (`sistem/pemilik`). Karena itu, buat akunnya di Console **sebelum** deploy, dan segera masuk setelah deploy.
 
 ## 4. GitHub dan deploy otomatis
 
