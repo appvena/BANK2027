@@ -33,6 +33,13 @@ Jangan lewati `firestore:rules`. Tanpa aturan ini data tidak bisa dibuka.
 
 Akun `bank2027@gmail.com` yang pertama masuk dicatat sebagai pemilik tetap (`sistem/pemilik`). Karena itu, buat akunnya di Console **sebelum** deploy, dan segera masuk setelah deploy.
 
+## Memakai aplikasi
+
+1. **Tim dan staf**: masukkan nama staf dan divisinya. Target divisi dibagi rata otomatis.
+2. **Catat realisasi**: pilih staf, isi jumlah prospek, jumlah closing, dan hasil per produk dalam Rp juta, lalu simpan.
+3. **Closing harian**: sore hari, cek siapa yang belum lapor, tutup hari, lalu salin laporan ke WhatsApp.
+4. **Realisasi bulanan**: isi PBT, COF, NPF, dan angka resmi. Isian manual mengalahkan angka otomatis.
+
 ## 4. GitHub dan deploy otomatis
 
 Buat repositori **private** di GitHub, lalu:
