@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anggota = UID yang terdaftar di koleksi members.
+    function anggota() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid));
+    }
+    // Pemilik awal. Hanya dipakai sekali untuk mendaftar; setelah itu email boleh diganti di aplikasi.
+    function pemilikAwal() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'bank2027@gmail.com';
+    }
+
+    match /members/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if pemilikAwal() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'dibuat']);
+    }
+    match /cabang/utama/{dokumen=**} {
+      allow read, write: if anggota();
+    }
+    // Selain di atas ditolak.
+  }
+}
