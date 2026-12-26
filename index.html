@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Rencana bisnis cabang</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="login"><div>
+<div><h2>Rencana bisnis cabang</h2><p class="dim" id="lg-info">Memeriksa sesi…</p></div>
+<form id="lg-form" hidden><label class="fl" for="lg-email">Email<input id="lg-email" type="email" autocomplete="username" required></label><label class="fl" for="lg-pass">Kata sandi<input id="lg-pass" type="password" autocomplete="current-password" required></label><button class="btn main" id="lg-go">Masuk</button><button type="button" class="lnk" id="lg-reset">Lupa kata sandi?</button></form>
+<div id="lg-verify" class="stackv" hidden><button class="btn main" id="lg-send">Kirim email verifikasi</button><button class="btn" id="lg-check">Saya sudah verifikasi</button><p class="small dim">UID akun: <code id="lg-uid"></code></p><button class="lnk" id="lg-out">Keluar</button></div>
+<p id="lg-msg" role="alert"></p>
+</div></div>
+
+<div id="app" hidden>
+<header><h1 id="brand">Rencana bisnis 2027</h1><nav id="nav" aria-label="Bagian"><a href="#ringkasan">Ringkasan</a><a href="#insight">Insight</a><a href="#target">Target</a><a href="#simulasi">Simulasi</a><a href="#harian">Harian</a><a href="#coaching">Coaching</a><a href="#evaluasi">Evaluasi</a><a href="#realisasi">Realisasi</a><a href="#scorecard">Scorecard</a><a href="#aksi">Rencana aksi</a><a href="#data">Data</a></nav><span id="save" role="status">Memuat data…</span></header>
+<main><fieldset id="fs" disabled>
+
+<section id="v-ringkasan"><div class="band"><div class="in" id="empty" hidden style="margin-bottom:28px"><b>Baseline masih kosong.</b> Pulihkan berkas data awal di <a href="#data">tab Data</a>, atau isi langsung di <a href="#target">tab Target</a>.</div><div class="in" id="hero"><div class="stackv"><h2 id="head"></h2><p id="sub"></p><div class="row"><a class="btn main" href="#target">Isi baseline dan target</a><a class="btn" href="#realisasi">Isi realisasi</a></div></div>
+<div><h3>Saldo per bulan, Rp miliar</h3><svg id="ch" role="img" aria-label="Rencana dan realisasi saldo funding serta pembiayaan per bulan"></svg></div></div></div>
+<div class="band alt"><div class="in stackv"><h2>Yang harus terjadi setiap bulan</h2><div id="need" class="nums"></div></div></div>
+<div class="band"><div class="in two"><div class="stackv"><h2>Dari pendapatan ke laba</h2><div id="wf"></div></div><div class="stackv"><h2 id="priH"></h2><div id="pri"></div></div></div></div></section>
+
+<section id="v-insight"><div class="band"><div class="in stackv"><div class="row sp"><h2>Insight untuk mencapai target</h2><div class="row" id="insm" role="group" aria-label="Jenis insight"><button class="btn" data-im="p">Per produk</button><button class="btn" data-im="d">Per divisi</button></div></div>
+<div id="insg"><div id="insl" role="group" aria-label="Pilih produk atau divisi"></div><div class="stackv" id="insd" style="gap:24px"></div></div></div></div></section>
+<section id="v-target"><div class="band"><div class="in stackv"><h2 id="ttH"></h2><p>Isi baseline dan persentase kenaikan, atau langsung ketik angka targetnya. Kolom “Harus dicapai” dihitung otomatis.</p>
+<div class="row"><label for="ga"><b>Kenaikan untuk semua item</b></label><input class="n" id="ga" inputmode="decimal" value="20%"><button class="btn main" id="gset">Terapkan</button><button class="btn" id="p150">Target 150 / 150 / 7</button><button class="btn" id="b26">Baseline = IS 2026</button><button class="btn" data-undo disabled>Urungkan</button></div>
+<div class="scroll" id="tt" tabindex="0"></div>
+<p class="dim small">Rp juta untuk saldo, PBT, dan fee; sisanya jumlah. <b>Saldo</b> (funding dan pembiayaan) sudah ada di awal tahun, jadi yang harus dicapai adalah selisih target dan baseline. <b>Hasil setahun</b> (PBT, fee, kartu, rekening) mulai lagi dari nol, jadi yang harus dicapai adalah seluruh target. NPF, COF, dan CoC tidak ikut naik karena merupakan batas maksimal.</p>
+<p class="dim small">Isi baseline dengan realisasi 31 Desember 2026. Data awal memakai target IS 2026, dan CoC 1,2% adalah perkiraan.</p></div></div></section>
+
+<section id="v-simulasi"><div class="band"><div class="in stackv"><h2>Ubah angka, laba langsung dihitung ulang</h2>
+<div class="row"><a class="btn" href="#target">Ubah baseline dan target</a><button class="btn" data-undo disabled>Urungkan</button></div>
+<div id="simg"><div class="stackv"><div class="stackv"><h3>Pola pertumbuhan</h3><div class="row" id="prof"></div></div>
+<div class="stackv"><h3>Asumsi laba rugi</h3><div class="stackv" id="ass"></div><p class="small dim">Asumsi ini adalah perkiraan awal, bukan data cabang.</p></div></div>
+<div id="res" aria-live="polite"></div></div></div></div>
+<div class="band alt"><div class="in two"><div class="stackv"><h2>Risiko yang paling menggerus laba</h2><div class="sens" id="sens"></div></div><div class="stackv"><h2>Batas agar target PBT tercapai</h2><div id="solve"></div></div></div></div>
+<div class="band"><div class="in stackv"><h2>Proyeksi per bulan</h2><p class="dim small">Rp juta</p><div class="scroll" id="pl" tabindex="0"></div></div></div></section>
+
+<section id="v-harian"><div class="band"><div class="in stackv"><h2 id="hH"></h2><div id="perh" class="nums"></div></div></div>
+<div class="band alt"><div class="in stackv"><div id="dbar" class="row"><button class="btn" id="dp" aria-label="Hari kerja sebelumnya">‹</button><input type="date" id="dd" min="2027-01-01" max="2027-12-31" aria-label="Tanggal"><button class="btn" id="dn" aria-label="Hari kerja berikutnya">›</button><span id="dinfo" role="status"></span><button class="btn" id="dtog"></button></div>
+<div class="row" id="who" role="group" aria-label="Pilih marketing"></div><div class="scroll" id="ht" tabindex="0"></div><p class="dim small" id="hnote"></p></div></div>
+<div class="band"><div class="in stackv"><h2>Kalender kerja 2027</h2><div class="key"><span style="--k:#f0edf3">Hari kerja</span><span style="--k:#ecdff0">Hari kerja Ramadan (perkiraan)</span><span style="--k:#fbdcde">Libur nasional</span><span style="--k:#fde6d3">Cuti bersama atau libur cabang</span></div><div id="cal"></div><p class="dim small">Tanggal mengikuti kalender libur Bank Indonesia dan SKB 3 Menteri 2027. Pilih tanggal, lalu ubah statusnya di atas bila cabang tetap buka atau tutup.</p></div></div>
+<div class="band alt"><div class="in stackv"><h2 id="mtH"></h2><div class="scroll" id="mt" tabindex="0"></div><p class="dim small">Rp juta untuk funding, pencairan, dan fee. Funding adalah tambahan bersih; pencairan sudah termasuk pengganti angsuran dan pelunasan.</p></div></div>
+<div class="band"><div class="in stackv"><h2>Pembagian tugas</h2><p>Persentase tiap target yang dipegang masing-masing marketing. Nama dan angka bisa diubah.</p><div class="scroll" id="al" tabindex="0"></div><div class="f" style="max-width:640px"><label for="r-rw">Beban target per hari saat Ramadan</label><input type="range" id="r-rw" min="40" max="100" step="5"><b id="rwv" style="text-align:right"></b></div></div></div></section>
+
+<section id="v-coaching"><div class="band"><div class="in stackv"><div class="row sp"><h2 id="coH"></h2><button class="btn" id="ics">Unduh ke kalender (ICS)</button></div>
+<div class="row"><label class="fl" for="cof">Frekuensi<select id="cof"><option value="1">Setiap minggu</option><option value="2">2 minggu sekali</option><option value="4">4 minggu sekali</option></select></label><label class="fl" for="coj">Jam<input type="time" id="coj"></label><label class="fl" for="cow">Marketing<select id="cow"></select></label><label class="fl" for="com">Bulan<select id="com"></select></label></div>
+<p id="coT"></p><div id="col"></div><p class="dim small">Jadwal otomatis hanya jatuh pada hari kerja. Bila bertepatan dengan libur, sesi digeser ke hari kerja berikutnya. Evaluasi cabang ada di hari kerja terakhir tiap bulan.</p></div></div></section>
+<section id="v-evaluasi"><div class="band"><div class="in stackv"><div class="row sp"><h2>Evaluasi bulanan</h2><button class="btn" id="evc">Salin laporan</button></div><div id="evm" role="group" aria-label="Pilih bulan evaluasi"></div><div id="evs" class="stackv" style="gap:26px"></div></div></div>
+<div class="band alt"><div class="in stackv"><h2>Hasil rapat evaluasi</h2><div class="two"><label class="fl" for="ev-sebab">Penyebab utama<textarea id="ev-sebab" rows="3" placeholder="Apa yang membuat target tercapai atau meleset?"></textarea></label><label class="fl" for="ev-putus">Keputusan dan tindak lanjut<textarea id="ev-putus" rows="3" placeholder="Siapa melakukan apa, sampai kapan?"></textarea></label></div><label class="fl" for="ev-st" style="width:220px">Status evaluasi<select id="ev-st"><option>Belum</option><option>Selesai</option></select></label><p id="evmsg" role="status" class="good"></p></div></div></section>
+<section id="v-realisasi"><div class="band"><div class="in stackv"><h2>Realisasi sampai akhir bulan</h2><p>Isi posisi saldo akhir bulan, atau angka kumulatif sejak Januari untuk laba, fee, dan jumlah rekening.</p><div class="row"><button class="btn" id="fillh">Isi dari realisasi harian</button><span id="fillm" role="status" class="small"></span></div><div id="mon" role="group" aria-label="Pilih bulan"></div><div class="scroll" id="rt" tabindex="0"></div><p class="dim small">Rp juta untuk saldo, PBT, dan fee. Target bulanan mengikuti jumlah hari kerja. Target PBT mengikuti pola simulasi.</p></div></div></section>
+
+<section id="v-scorecard"><div class="band"><div class="in stackv"><div id="sch"></div>
+<div class="row"><button class="btn" data-mode="sim">Simulasi</button><button class="btn" data-mode="act">Realisasi</button><span id="simb" class="row"><button class="btn" data-sc="3">Semua 100%</button><button class="btn" data-sc="4">Contoh menuju PA 4</button><button class="btn" data-sc="5">Contoh menuju PA 5</button></span><span id="actb" class="row"><label for="basis">Dibanding target</label><select id="basis" style="width:auto"><option value="y">setahun penuh</option><option value="m">sampai bulan berjalan</option></select></span></div>
+<div class="scroll" id="st" tabindex="0"></div>
+<p class="dim small">Bobot, batas skor, dan kategori PA mengikuti Individual Scorecard 2026 Part I, yang berbobot 90% dari nilai keseluruhan. Bagian lain tidak ada dalam dokumen. COF dan NPF dihitung 100% bila maksimal 2%, lalu turun sebanding bila lebih tinggi; cara ini adalah tafsiran.</p></div></div></section>
+
+<section id="v-aksi"><div class="band"><div class="in stackv"><div class="row" style="justify-content:space-between"><h2 id="tkH"></h2><div class="row"><select id="flt" aria-label="Saring status" style="width:auto"><option value="">Semua status</option><option>Belum</option><option>Berjalan</option><option>Selesai</option></select><button class="btn main" id="add">Tambah aksi</button></div></div><div id="tks"></div><button class="btn" id="tundo" hidden style="justify-self:start">Kembalikan aksi yang dihapus</button></div></div></section>
+
+<section id="v-data"><div class="band"><div class="in stackv"><h2>Simpan, pindahkan, atau mulai ulang</h2><p id="where"></p><div class="row"><button class="btn main" id="csv">Unduh tabel bulanan (CSV)</button><button class="btn" id="csvd">Unduh target harian setahun (CSV)</button><button class="btn" id="bak">Unduh cadangan (JSON)</button><button class="btn" id="cp">Salin ringkasan</button></div><div><label for="imp"><b>Pulihkan dari cadangan JSON</b></label><br><input type="file" id="imp" accept=".json" style="margin-top:8px;max-width:100%"></div><div class="row"><button class="btn" id="rst">Hapus semua realisasi</button><span id="msg" role="status"></span></div><div id="acct"></div></div></div></section>
+</fieldset></main>
+</div>
+
+<script>window.KC_DB=new Promise(r=>window.KC_OPEN=r)</script>
+<script src="js/app.js"></script>
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>
